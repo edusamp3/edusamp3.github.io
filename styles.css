@@ -508,11 +508,6 @@ h2 {
   grid-template-columns: 3.7rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.event-entry:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .event-year {
@@ -683,7 +678,6 @@ h2 {
 .teaching-entry,
 .miscellaneous-entry {
   padding: 1rem 0;
-  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.14));
 }
 
 .teaching-entry h2,
