@@ -44,7 +44,7 @@ media:
 
 sections:
   # Use solid, dashed, dotted or none.
-  separator_style: "solid"
+  separator_style: "none"
   separator_width: "1px"
   quote_border_width: "2px"
   quote_indent: "1.25rem"

@@ -126,7 +126,7 @@ if (portraitLayers.length > 0 && photos.length > 0) {
       portraitLayers[nextLayer].classList.add("is-active");
       portraitLayers[activeLayer].classList.remove("is-active");
       activeLayer = nextLayer;
-    }, 6000);
+    }, 300000);
   }
 }
 
