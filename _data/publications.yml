@@ -1,3 +1,5 @@
+# status: preprint, accepted or published. Use a quoted YYYY-MM or YYYY-MM-DD date.
+# Leave sort_date blank ("") for unknown dates. Undated works appear last.
 # HOW TO USE
 # Each top-level block is one publication or preprint.
 # Copy a complete publication block to add a new work.
@@ -5,6 +7,8 @@
 # Keep note_en and note_pt synchronized and preserve the indentation.
 
 - title: "A Functional Central Limit Theorem for the General Brownian Motion on the Half-Line"
+  status: accepted
+  sort_date: ""
   authors:
     - name: "D. Erhard"
       url: "https://scholar.google.com/citations?user=fSx5t90AAAAJ&hl=en"
@@ -21,6 +25,8 @@
   link_url: "https://www.bernoullisociety.org/index.php/publications/bernoulli-journal/bernoulli-journal-papers"
 
 - title: "Scaling Limit of Boundary Random Walks: A Martingale Problem Approach"
+  status: preprint
+  sort_date: "2025-07"
   authors:
     - name: "J. C. Arroyave"
       url: "https://juanarroyaveb.github.io/"
@@ -35,6 +41,8 @@
   link_url: "https://arxiv.org/abs/2507.10528"
 
 - title: "A functional CLT for a random walk in the presence of a semipermeable membrane"
+  status: preprint
+  sort_date: "2026-12"
   authors:
     - name: "D. Erhard"
       url: "https://scholar.google.com/citations?user=fSx5t90AAAAJ&hl=en"

@@ -1,5 +1,30 @@
 <!-- TEMPLATE: Edit publications and translations in _data/publications.yml. -->
 <section class="content-section" id="publications" aria-labelledby="publications-title">
   <h2 id="publications-title" data-i18n{% for language in site.data.languages.available %} data-{{ language.code }}="{{ site.data.ui.sections.publications[language.code] | default: site.data.ui.sections.publications[site.data.languages.default] | escape }}"{% endfor %}>{{ site.data.ui.sections.publications[site.data.languages.default] }}</h2>
-  <div class="section-body"><ol class="publication-list">{% for publication in site.data.publications %}<li><p class="publication-title">{{ publication.title }}</p><p>{% for author in publication.authors %}{% if author.self %}<strong>{{ author.name }}</strong>{% elsif author.url %}<a href="{{ author.url }}" target="_blank" rel="noopener noreferrer">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p><p class="publication-note"><span data-i18n{% for language in site.data.languages.available %}{% capture key %}note_{{ language.code }}{% endcapture %} data-{{ language.code }}="{{ publication[key] | default: publication.note_en | escape }}"{% endfor %}>{{ publication.note_en }}</span> <a href="{{ publication.link_url }}" target="_blank" rel="noopener noreferrer">{{ publication.link_label }}</a></p></li>{% endfor %}</ol><p class="more-link"><span data-i18n{% for language in site.data.languages.available %} data-{{ language.code }}="{{ site.data.ui.labels.records[language.code] | default: site.data.ui.labels.records[site.data.languages.default] | escape }}"{% endfor %}>{{ site.data.ui.labels.records[site.data.languages.default] }}</span> <a href="https://lattes.cnpq.br/6512284414514021" target="_blank" rel="noreferrer">Lattes</a> <span aria-hidden="true">·</span> <a href="https://scholar.google.com/citations?hl=en&amp;user=SJJP-ngAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a></p></div>
+  <div class="section-body">
+    {% assign works = site.data.publications | sort: "sort_date" | reverse %}
+    {% assign groups = "preprint,journal" | split: "," %}
+    {% for group in groups %}
+      {% capture entries %}
+        {% for publication in works %}
+          {% assign category = "preprint" %}
+          {% if publication.status == "published" or publication.status == "accepted" %}
+            {% assign category = "journal" %}
+          {% endif %}
+          {% if category == group %}
+            <li><p class="publication-title">{{ publication.title }}</p><p>{% for author in publication.authors %}{% if author.self %}<strong>{{ author.name }}</strong>{% elsif author.url %}<a href="{{ author.url }}" target="_blank" rel="noopener noreferrer">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %} and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p><p class="publication-note"><span data-i18n{% for language in site.data.languages.available %}{% capture key %}note_{{ language.code }}{% endcapture %} data-{{ language.code }}="{{ publication[key] | default: publication.note_en | escape }}"{% endfor %}>{{ publication.note_en }}</span> <a href="{{ publication.link_url }}" target="_blank" rel="noopener noreferrer">{{ publication.link_label }}</a></p></li>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign entries = entries | strip %}
+      {% if entries != empty %}
+        {% if group == "preprint" %}
+          <h3 class="events-group-title" data-i18n data-en="Preprints" data-pt="Preprints">Preprints</h3>
+        {% else %}
+          <h3 class="events-group-title" data-i18n data-en="Publications" data-pt="Publicações">Publications</h3>
+        {% endif %}
+        <ol class="publication-list">{{ entries }}</ol>
+      {% endif %}
+    {% endfor %}
+    <p class="more-link"><span data-i18n{% for language in site.data.languages.available %} data-{{ language.code }}="{{ site.data.ui.labels.records[language.code] | default: site.data.ui.labels.records[site.data.languages.default] | escape }}"{% endfor %}>{{ site.data.ui.labels.records[site.data.languages.default] }}</span> <a href="https://lattes.cnpq.br/6512284414514021" target="_blank" rel="noreferrer">Lattes</a> <span aria-hidden="true">·</span> <a href="https://scholar.google.com/citations?hl=en&amp;user=SJJP-ngAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a></p></div>
 </section>
