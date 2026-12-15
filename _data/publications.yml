@@ -44,8 +44,8 @@
       self: true
     - name: "D. Schmid"
       url: "https://sites.google.com/view/dominik-schmid"
-  note_en: "Preprint, submitted to Journal of Functional Analysis, 2026."
-  note_pt: "Preprint, submetido ao Journal of Functional Analysis, 2026."
-  note_es: "Preprint, enviado a Journal of Functional Analysis, 2026."
+  note_en: ""
+  note_pt: ""
+  note_es: ""
   link_label: "arXiv"
   link_url: "https://doi.org/10.48550/arXiv.2612.21324"
